@@ -1,98 +1,123 @@
-type CEther_AccrueInterest {
+# Compound v2 cETH Analytics Schema
+
+# Market Statistics - Aggregated metrics for cETH market
+type MarketStats {
   id: ID!
-  interestAccumulated: BigInt!
+  totalSupply: BigInt!
+  totalBorrows: BigInt!
+  totalReserves: BigInt!
+  supplyRate: BigInt!
+  borrowRate: BigInt!
+  utilizationRate: Float!
+  exchangeRate: BigInt!
   borrowIndex: BigInt!
-  totalBorrows: BigInt!
+  lastUpdated: BigInt!
+  tvlUSD: Float!
+  totalBorrowsUSD: Float!
 }
 
-type CEther_Approval {
+# User Position - Individual user's supply/borrow position
+type UserPosition {
   id: ID!
-  owner: String!
-  spender: String!
-  amount: BigInt!
+  user: String!
+  cTokenBalance: BigInt!
+  underlyingBalance: BigInt!
+  borrowBalance: BigInt!
+  borrowIndex: BigInt!
+  supplyBalanceUSD: Float!
+  borrowBalanceUSD: Float!
+  healthFactor: Float!
+  isLiquidatable: Boolean!
+  lastUpdated: BigInt!
 }
 
-type CEther_Borrow {
-  id: ID!
-  borrower: String!
-  borrowAmount: BigInt!
-  accountBorrows: BigInt!
-  totalBorrows: BigInt!
-}
-
-type CEther_LiquidateBorrow {
+# Liquidation Event - Track liquidations for risk analysis
+type LiquidationEvent {
   id: ID!
   liquidator: String!
   borrower: String!
   repayAmount: BigInt!
   cTokenCollateral: String!
   seizeTokens: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
+  repayAmountUSD: Float!
+  seizeTokensUSD: Float!
 }
 
-type CEther_Mint {
+# Interest Rate Event - Track rate changes for APY calculations
+type InterestRateEvent {
   id: ID!
-  minter: String!
-  mintAmount: BigInt!
-  mintTokens: BigInt!
+  supplyRate: BigInt!
+  borrowRate: BigInt!
+  borrowIndex: BigInt!
+  totalBorrows: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
 }
 
-type CEther_NewAdmin {
+# Supply Event - Track supply/deposit activity
+type SupplyEvent {
   id: ID!
-  oldAdmin: String!
-  newAdmin: String!
+  user: String!
+  amount: BigInt!
+  cTokens: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
+  amountUSD: Float!
+  eventType: String! # "Mint" or "Redeem"
 }
 
-type CEther_NewComptroller {
+# Borrow Event - Track borrow/repay activity
+type BorrowEvent {
   id: ID!
-  oldComptroller: String!
-  newComptroller: String!
-}
-
-type CEther_NewMarketInterestRateModel {
-  id: ID!
-  oldInterestRateModel: String!
-  newInterestRateModel: String!
-}
-
-type CEther_NewPendingAdmin {
-  id: ID!
-  oldPendingAdmin: String!
-  newPendingAdmin: String!
-}
-
-type CEther_NewReserveFactor {
-  id: ID!
-  oldReserveFactorMantissa: BigInt!
-  newReserveFactorMantissa: BigInt!
-}
-
-type CEther_Redeem {
-  id: ID!
-  redeemer: String!
-  redeemAmount: BigInt!
-  redeemTokens: BigInt!
-}
-
-type CEther_RepayBorrow {
-  id: ID!
-  payer: String!
-  borrower: String!
-  repayAmount: BigInt!
+  user: String!
+  amount: BigInt!
   accountBorrows: BigInt!
   totalBorrows: BigInt!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
+  amountUSD: Float!
+  eventType: String! # "Borrow" or "Repay"
 }
 
-type CEther_ReservesReduced {
+# Market Activity - Daily aggregated activity metrics
+type MarketActivity {
   id: ID!
-  admin: String!
-  reduceAmount: BigInt!
-  newTotalReserves: BigInt!
+  date: String!
+  totalSupplyEvents: Int!
+  totalBorrowEvents: Int!
+  totalLiquidations: Int!
+  totalSupplyVolume: BigInt!
+  totalBorrowVolume: BigInt!
+  totalLiquidationVolume: BigInt!
+  averageSupplyRate: BigInt!
+  averageBorrowRate: BigInt!
+  uniqueUsers: Int!
 }
 
-type CEther_Transfer {
+# Governance Event - Track protocol parameter changes
+type GovernanceEvent {
   id: ID!
-  from: String!
-  to: String!
-  amount: BigInt!
+  eventType: String!
+  oldValue: String!
+  newValue: String!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
 }
 
+# Market Enter/Exit - Track user market participation
+type MarketParticipation {
+  id: ID!
+  user: String!
+  cToken: String!
+  participationType: String! # "Enter" or "Exit"
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  transactionHash: String!
+}
