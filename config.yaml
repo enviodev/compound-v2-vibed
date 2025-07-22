@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: envio-indexer
+networks:
+- id: 1
+  start_block: 0
+  contracts:
+  - name: CEther
+    address:
+    - 0x4Ddc2D193948926D02f9B1fE9e1daa0718270ED5
+    handler: src/EventHandlers.ts
+    events:
+    - event: AccrueInterest(uint256 interestAccumulated, uint256 borrowIndex, uint256 totalBorrows)
+    - event: Approval(address indexed owner, address indexed spender, uint256 amount)
+    - event: Borrow(address borrower, uint256 borrowAmount, uint256 accountBorrows, uint256 totalBorrows)
+    - event: LiquidateBorrow(address liquidator, address borrower, uint256 repayAmount, address cTokenCollateral, uint256 seizeTokens)
+    - event: Mint(address minter, uint256 mintAmount, uint256 mintTokens)
+    - event: NewAdmin(address oldAdmin, address newAdmin)
+    - event: NewComptroller(address oldComptroller, address newComptroller)
+    - event: NewMarketInterestRateModel(address oldInterestRateModel, address newInterestRateModel)
+    - event: NewPendingAdmin(address oldPendingAdmin, address newPendingAdmin)
+    - event: NewReserveFactor(uint256 oldReserveFactorMantissa, uint256 newReserveFactorMantissa)
+    - event: Redeem(address redeemer, uint256 redeemAmount, uint256 redeemTokens)
+    - event: RepayBorrow(address payer, address borrower, uint256 repayAmount, uint256 accountBorrows, uint256 totalBorrows)
+    - event: ReservesReduced(address admin, uint256 reduceAmount, uint256 newTotalReserves)
+    - event: Transfer(address indexed from, address indexed to, uint256 amount)
+unordered_multichain_mode: true

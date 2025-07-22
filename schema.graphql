@@ -1,0 +1,98 @@
+type CEther_AccrueInterest {
+  id: ID!
+  interestAccumulated: BigInt!
+  borrowIndex: BigInt!
+  totalBorrows: BigInt!
+}
+
+type CEther_Approval {
+  id: ID!
+  owner: String!
+  spender: String!
+  amount: BigInt!
+}
+
+type CEther_Borrow {
+  id: ID!
+  borrower: String!
+  borrowAmount: BigInt!
+  accountBorrows: BigInt!
+  totalBorrows: BigInt!
+}
+
+type CEther_LiquidateBorrow {
+  id: ID!
+  liquidator: String!
+  borrower: String!
+  repayAmount: BigInt!
+  cTokenCollateral: String!
+  seizeTokens: BigInt!
+}
+
+type CEther_Mint {
+  id: ID!
+  minter: String!
+  mintAmount: BigInt!
+  mintTokens: BigInt!
+}
+
+type CEther_NewAdmin {
+  id: ID!
+  oldAdmin: String!
+  newAdmin: String!
+}
+
+type CEther_NewComptroller {
+  id: ID!
+  oldComptroller: String!
+  newComptroller: String!
+}
+
+type CEther_NewMarketInterestRateModel {
+  id: ID!
+  oldInterestRateModel: String!
+  newInterestRateModel: String!
+}
+
+type CEther_NewPendingAdmin {
+  id: ID!
+  oldPendingAdmin: String!
+  newPendingAdmin: String!
+}
+
+type CEther_NewReserveFactor {
+  id: ID!
+  oldReserveFactorMantissa: BigInt!
+  newReserveFactorMantissa: BigInt!
+}
+
+type CEther_Redeem {
+  id: ID!
+  redeemer: String!
+  redeemAmount: BigInt!
+  redeemTokens: BigInt!
+}
+
+type CEther_RepayBorrow {
+  id: ID!
+  payer: String!
+  borrower: String!
+  repayAmount: BigInt!
+  accountBorrows: BigInt!
+  totalBorrows: BigInt!
+}
+
+type CEther_ReservesReduced {
+  id: ID!
+  admin: String!
+  reduceAmount: BigInt!
+  newTotalReserves: BigInt!
+}
+
+type CEther_Transfer {
+  id: ID!
+  from: String!
+  to: String!
+  amount: BigInt!
+}
+
