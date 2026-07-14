@@ -1,8 +1,5 @@
 import assert from "assert";
-import { 
-  TestHelpers,
-  CEther_AccrueInterest
-} from "generated";
+import { TestHelpers, CEther_AccrueInterest } from "envio";
 const { MockDb, CEther } = TestHelpers;
 
 describe("CEther contract AccrueInterest event tests", () => {

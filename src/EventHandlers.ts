@@ -2,19 +2,7 @@
  * Compound v2 cETH Analytics Indexer
  * Tracks TVL, liquidations, APYs, and user positions
  */
-import {
-  CEther,
-  Comptroller,
-  MarketStats,
-  UserPosition,
-  LiquidationEvent,
-  InterestRateEvent,
-  SupplyEvent,
-  BorrowEvent,
-  MarketActivity,
-  GovernanceEvent,
-  MarketParticipation,
-} from "generated";
+import { indexer, MarketStats, UserPosition, LiquidationEvent, InterestRateEvent, SupplyEvent, BorrowEvent, GovernanceEvent, MarketParticipation } from "envio";
 
 // Constants for calculations
 const ETH_DECIMALS = 18;
@@ -159,7 +147,9 @@ async function updateUserPosition(context: any, user: string, event: any) {
 }
 
 // CEther Event Handlers
-CEther.AccrueInterest.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "AccrueInterest" },
+  async ({ event, context }) => {
   // Create interest rate event
   const interestEvent: InterestRateEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -174,9 +164,12 @@ CEther.AccrueInterest.handler(async ({ event, context }) => {
 
   await context.InterestRateEvent.set(interestEvent);
   await updateMarketStats(context, event);
-});
+}
+);
 
-CEther.Mint.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "Mint" },
+  async ({ event, context }) => {
   // Create supply event
   const supplyEvent: SupplyEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -192,9 +185,12 @@ CEther.Mint.handler(async ({ event, context }) => {
 
   await context.SupplyEvent.set(supplyEvent);
   await updateUserPosition(context, event.params.minter, event);
-});
+}
+);
 
-CEther.Redeem.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "Redeem" },
+  async ({ event, context }) => {
   // Create supply event (redeem)
   const supplyEvent: SupplyEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -210,9 +206,12 @@ CEther.Redeem.handler(async ({ event, context }) => {
 
   await context.SupplyEvent.set(supplyEvent);
   await updateUserPosition(context, event.params.redeemer, event);
-});
+}
+);
 
-CEther.Borrow.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "Borrow" },
+  async ({ event, context }) => {
   // Create borrow event
   const borrowEvent: BorrowEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -229,9 +228,12 @@ CEther.Borrow.handler(async ({ event, context }) => {
 
   await context.BorrowEvent.set(borrowEvent);
   await updateUserPosition(context, event.params.borrower, event);
-});
+}
+);
 
-CEther.RepayBorrow.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "RepayBorrow" },
+  async ({ event, context }) => {
   // Create borrow event (repay)
   const borrowEvent: BorrowEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -248,9 +250,12 @@ CEther.RepayBorrow.handler(async ({ event, context }) => {
 
   await context.BorrowEvent.set(borrowEvent);
   await updateUserPosition(context, event.params.borrower, event);
-});
+}
+);
 
-CEther.LiquidateBorrow.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "CEther", event: "LiquidateBorrow" },
+  async ({ event, context }) => {
   // Create liquidation event
   const liquidationEvent: LiquidationEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
@@ -267,10 +272,13 @@ CEther.LiquidateBorrow.handler(async ({ event, context }) => {
   };
 
   await context.LiquidationEvent.set(liquidationEvent);
-});
+}
+);
 
 // Comptroller Event Handlers
-Comptroller.MarketEntered.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Comptroller", event: "MarketEntered" },
+  async ({ event, context }) => {
   const participation: MarketParticipation = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.account,
@@ -282,9 +290,12 @@ Comptroller.MarketEntered.handler(async ({ event, context }) => {
   };
 
   await context.MarketParticipation.set(participation);
-});
+}
+);
 
-Comptroller.MarketExited.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Comptroller", event: "MarketExited" },
+  async ({ event, context }) => {
   const participation: MarketParticipation = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.account,
@@ -296,9 +307,12 @@ Comptroller.MarketExited.handler(async ({ event, context }) => {
   };
 
   await context.MarketParticipation.set(participation);
-});
+}
+);
 
-Comptroller.MarketListed.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Comptroller", event: "MarketListed" },
+  async ({ event, context }) => {
   const governanceEvent: GovernanceEvent = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     eventType: "MarketListed",
@@ -310,4 +324,5 @@ Comptroller.MarketListed.handler(async ({ event, context }) => {
   };
 
   await context.GovernanceEvent.set(governanceEvent);
-});
+}
+);

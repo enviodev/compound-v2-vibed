@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 name: compound-v2-ceth-indexer
-networks:
+chains:
   - id: 1
     start_block: 0
     contracts:
@@ -24,4 +24,3 @@ networks:
           - event: MarketListed(address cToken)
           - event: MarketEntered(address cToken, address account)
           - event: MarketExited(address cToken, address account)
-unordered_multichain_mode: true

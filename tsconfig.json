@@ -13,6 +13,6 @@
     "module": "CommonJS",
     "types": ["node"]
   },
-  "include": ["src"],
+  "include": ["envio-env.d.ts", "src"],
   "exclude": ["node_modules"]
 }
